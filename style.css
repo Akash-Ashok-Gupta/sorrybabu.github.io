@@ -1,0 +1,436 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: background 0.3s ease;
+}
+
+.container {
+    width: 100%;
+    max-width: 700px;
+}
+
+.content-wrapper {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideIn 0.6s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Typography */
+.main-title {
+    font-size: 2.5rem;
+    text-align: center;
+    color: #ff6b9d;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+}
+
+.section {
+    margin-bottom: 40px;
+    padding-bottom: 40px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.section h2 {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Peace Treaty Section */
+.peace-treaty-section {
+    text-align: center;
+}
+
+.peace-treaty-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    font-weight: bold;
+}
+
+.peace-treaty-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+}
+
+.peace-treaty-btn:active {
+    transform: translateY(-1px);
+}
+
+/* Confetti */
+#confetti-container {
+    min-height: 20px;
+    position: relative;
+}
+
+.confetti {
+    position: fixed;
+    pointer-events: none;
+    animation: confetti-fall 3s ease-out forwards;
+}
+
+@keyframes confetti-fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Mood Slider Section */
+.slider-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.slider-label {
+    font-size: 0.9rem;
+    min-width: 100px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.slider-label.mad {
+    color: #ff6b6b;
+}
+
+.slider-label.happy {
+    color: #51cf66;
+}
+
+.mood-slider {
+    width: 200px;
+    height: 8px;
+    border-radius: 5px;
+    background: linear-gradient(to right, #ff6b6b, #ffd93d, #6bcf7f);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.mood-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    border: 3px solid #667eea;
+    transition: all 0.2s ease;
+}
+
+.mood-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+.mood-slider::-moz-range-thumb {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    border: 3px solid #667eea;
+    transition: all 0.2s ease;
+}
+
+.mood-slider::-moz-range-thumb:hover {
+    transform: scale(1.2);
+}
+
+.mood-text {
+    text-align: center;
+    color: #666;
+    font-size: 1rem;
+    margin-top: 15px;
+    min-height: 25px;
+    transition: all 0.3s ease;
+}
+
+/* Peace Offering Section */
+.peace-offering-section {
+    text-align: center;
+}
+
+.coupon {
+    background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%);
+    border: 3px dashed #ff6b6b;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+    position: relative;
+    box-shadow: 0 5px 20px rgba(255, 107, 107, 0.2);
+}
+
+.coupon-header {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.coupon-content h3 {
+    color: #d63031;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.coupon-offer {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #2d3436;
+    margin-bottom: 5px;
+}
+
+.coupon-text {
+    color: #636e72;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+}
+
+.coupon-code {
+    background: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    color: #667eea;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.coupon-btn {
+    background: linear-gradient(135deg, #d63031 0%, #e17055 100%);
+    color: white;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.coupon-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(214, 48, 49, 0.4);
+}
+
+/* Final Section - Buttons */
+.button-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+}
+
+.btn-forgive {
+    background: linear-gradient(135deg, #51cf66 0%, #37b24d 100%);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(81, 207, 102, 0.4);
+}
+
+.btn-forgive:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(81, 207, 102, 0.6);
+}
+
+.btn-forgive:active {
+    transform: translateY(-1px);
+}
+
+.btn-not-yet {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.btn-not-yet:hover {
+    transform: translate(20px, -20px);
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-content {
+    background: white;
+    margin: 10% auto;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 500px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    margin-bottom: 20px;
+    animation: bounce 0.8s ease infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.modal-content h2 {
+    color: #ff6b9d;
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    color: #666;
+    font-size: 1.05rem;
+    margin-bottom: 20px;
+}
+
+.modal-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 12px 40px;
+    font-size: 1rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.modal-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .content-wrapper {
+        padding: 25px;
+    }
+
+    .main-title {
+        font-size: 2rem;
+    }
+
+    .section h2 {
+        font-size: 1.3rem;
+    }
+
+    .peace-treaty-btn,
+    .btn-forgive,
+    .btn-not-yet {
+        padding: 12px 30px;
+        font-size: 1rem;
+    }
+
+    .button-container {
+        flex-direction: column;
+    }
+
+    .slider-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .mood-slider {
+        width: 100%;
+    }
+
+    .slider-label {
+        min-width: auto;
+    }
+}

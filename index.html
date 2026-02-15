@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'm Sorry... 💔</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Main Content -->
+        <div class="content-wrapper">
+            <h1 class="main-title">I'm Really Sorry... 💔</h1>
+            <p class="subtitle">Please let me make it right</p>
+
+            <!-- Section 1: Peace Treaty -->
+            <section class="section peace-treaty-section">
+                <h2>The Peace Treaty</h2>
+                <button class="peace-treaty-btn" onclick="triggerPeaceTreaty()">
+                    <i class="fas fa-handshake"></i> Accept Peace Treaty
+                </button>
+                <div id="confetti-container"></div>
+            </section>
+
+            <!-- Section 2: Mood Slider -->
+            <section class="section mood-slider-section">
+                <h2>How are you feeling?</h2>
+                <div class="slider-container">
+                    <span class="slider-label mad">Still Super Mad 😠</span>
+                    <input 
+                        type="range" 
+                        min="0" 
+                        max="100" 
+                        value="0" 
+                        class="mood-slider" 
+                        id="moodSlider"
+                        onchange="updateMoodColor(this.value)"
+                        oninput="updateMoodColor(this.value)"
+                    >
+                    <span class="slider-label happy">Ready to Talk 😊</span>
+                </div>
+                <p class="mood-text" id="moodText">I understand if you're upset...</p>
+            </section>
+
+            <!-- Section 3: Peace Offering -->
+            <section class="section peace-offering-section">
+                <h2>My Peace Offering</h2>
+                <div class="coupon">
+                    <div class="coupon-header">
+                        <i class="fas fa-pizza-slice"></i>
+                    </div>
+                    <div class="coupon-content">
+                        <h3>SPECIAL COUPON FOR YOU</h3>
+                        <p class="coupon-offer">Good for ONE Large Pepperoni Pizza</p>
+                        <p class="coupon-text">Delivered with love and extra cheese 🍕</p>
+                        <p class="coupon-code">Code: ILU2024</p>
+                    </div>
+                    <div class="coupon-footer">
+                        <button class="coupon-btn" onclick="claimCoupon()">Claim Coupon</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Forgive or Not Yet -->
+            <section class="section final-section">
+                <h2>So... what do you say?</h2>
+                <div class="button-container">
+                    <button class="btn-forgive" onclick="handleForgive()">
+                        <i class="fas fa-heart"></i> I Forgive You
+                    </button>
+                    <button class="btn-not-yet" id="notYetBtn" onmouseenter="moveButton()" ontouchstart="moveButton()">
+                        <i class="fas fa-times"></i> Not Yet
+                    </button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-heart" style="color: #ff6b9d; font-size: 3rem;"></i>
+            </div>
+            <h2>You're the Best! 💕</h2>
+            <p>Thank you for giving me another chance. I promise to do better.</p>
+            <button class="modal-btn" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
